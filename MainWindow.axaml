@@ -1,0 +1,167 @@
+
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="WeatherDashboard.MainWindow"
+        Title="Weather Dashboard"
+        Width="600"
+        Height="700"
+        MinWidth="450"
+        MinHeight="550"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource BackgroundBrush}">
+
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <SolidColorBrush x:Key="BackgroundBrush" Color="#101827"/>
+            <SolidColorBrush x:Key="CardBrush" Color="#1E2C42"/>
+            <SolidColorBrush x:Key="AccentBrush" Color="#3478F6"/>
+            <SolidColorBrush x:Key="TextBrush" Color="#FFFFFF"/>
+            <SolidColorBrush x:Key="SecondaryTextBrush" Color="#AFC0D8"/>
+            <SolidColorBrush x:Key="MutedTextBrush" Color="#71839E"/>
+            <SolidColorBrush x:Key="SeparatorBrush" Color="#40516A"/>
+        </ResourceDictionary>
+    </Window.Resources>
+
+
+    <ScrollViewer>
+        <StackPanel Margin="30" Spacing="22">
+
+            <TextBlock Text="TENKI"
+                       FontSize="22"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource AccentBrush}"
+                       HorizontalAlignment="Center"/>
+
+            <TextBlock Text="La météo en un éclair !"
+                       FontSize="29"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource TextBrush}"
+                       HorizontalAlignment="Center"/>
+
+            <!-- Sélecteur de thème -->
+            <StackPanel Spacing="8">
+                <TextBlock Text="THÈME DE L'APPLICATION"
+                           FontSize="12"
+                           Foreground="{DynamicResource SecondaryTextBrush}"
+                           HorizontalAlignment="Center"/>
+
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            Spacing="8">
+
+                    <Button Content="Dark"
+                            Click="DarkTheme_Click"
+                            Padding="12,8"/>
+ 
+                   <Button Content="Blue"
+                            Click="BlueTheme_Click"
+                            Padding="12,8"/> 
+                    <Button Content="Ocean"
+                            Click="OceanTheme_Click"
+                            Padding="12,8"/>
+
+                    <Button Content="Purple"
+                            Click="PurpleTheme_Click"
+                            Padding="12,8"/>
+
+                </StackPanel>
+            </StackPanel>
+
+            <TextBox Name="CityInput"
+                     PlaceholderText="Rechercher une ville ou un Pays.."
+                     FontSize="16"
+                     Padding="12"
+                     KeyDown="CityInput_KeyDown"
+                     TextChanged="CityInput_TextChanged"/>
+
+            <ListBox Name="CitySuggestions"
+                     IsVisible="False"
+                     MaxHeight="150"/>
+
+            <Button Name="SearchButton"
+                    Content="Rechercher"
+                    Click="SearchButton_Click"
+                    Background="{DynamicResource AccentBrush}"
+                    Foreground="White"
+                    Padding="13"
+                    FontSize="16"
+                    CornerRadius="8"
+                    HorizontalAlignment="Center"/>
+
+            <TextBlock Name="ResultText"
+                       Text="Entrez une ville pour commencer."
+                       Foreground="{DynamicResource SecondaryTextBrush}"
+                       HorizontalAlignment="Center"
+                       TextWrapping="Wrap"/>
+
+            <Border Background="{DynamicResource CardBrush}"
+                    CornerRadius="18"
+                    Padding="25">
+
+                <StackPanel Spacing="18">
+
+                    <TextBlock Name="CityResult"
+                               Text="Votre ville"
+                               FontSize="24"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource TextBrush}"
+                               HorizontalAlignment="Center"/>
+
+                    <TextBlock Name="TemperatureResult"
+                               Text="-- °C"
+                               FontSize="55"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource AccentBrush}"
+                               HorizontalAlignment="Center"/>
+
+                    <TextBlock Name="WeatherEmoji"
+                               Text=""
+                               FontSize="65"
+                               HorizontalAlignment="Center"/>
+
+                    <Border Height="1"
+                            Background="{DynamicResource SeparatorBrush}"/>
+
+                    <Grid ColumnDefinitions="*,*">
+
+                        <StackPanel Grid.Column="0"
+                                    Spacing="8">
+                            <TextBlock Text="HUMIDITÉ"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                       FontSize="12"
+                                       HorizontalAlignment="Center"/>
+
+                            <TextBlock Name="HumidityResult"
+                                       Text="-- %"
+                                       FontSize="20"
+                                       Foreground="{DynamicResource TextBrush}"
+                                       HorizontalAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1"
+                                    Spacing="8">
+                            <TextBlock Text="VENT"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                       FontSize="12"
+                                       HorizontalAlignment="Center"/>
+
+                            <TextBlock Name="WindResult"
+                                       Text="-- km/h"
+                                       FontSize="20"
+                                       Foreground="{DynamicResource TextBrush}"
+                                       HorizontalAlignment="Center"/>
+                        </StackPanel>
+
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Données météorologiques : Open-Meteo"
+                       FontSize="11"
+                       Foreground="{DynamicResource MutedTextBrush}"
+                       HorizontalAlignment="Center"/>
+
+        </StackPanel>
+    </ScrollViewer>
+</Window>
